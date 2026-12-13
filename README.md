@@ -6,7 +6,7 @@ Signed package repositories for apps by terminalis, listed at [emersio.github.io
 
 ```sh
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak remote-add --user --if-not-exists terminalis https://emersio.github.io/packages/flatpak/terminalis.flatpakrepo
+flatpak remote-add --user --if-not-exists emersio https://emersio.github.io/packages/flatpak/emersio.flatpakrepo
 ```
 
 Signing key `0E01 472A 68F3 E4CD 6D4A 88CC F5D5 209C FD7E BAD0`.
