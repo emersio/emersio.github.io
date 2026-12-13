@@ -39,6 +39,12 @@ jobs:
       - name: Check that FLATPAK_APPS is set
         run: test -n "$FLATPAK_APPS" || { echo "::error::The FLATPAK_APPS Actions variable is not set"; exit 1; }
 
+      - name: Show the Flatpak redirect target
+        if: vars.FLATPAK_REDIRECT_URL != ''
+        env:
+          FLATPAK_REDIRECT_URL: ${{ vars.FLATPAK_REDIRECT_URL }}
+        run: echo "::notice::The Flatpak repo redirects to $FLATPAK_REDIRECT_URL"
+
       - uses: actions/checkout@v7
 
       - uses: actions/configure-pages@v6
@@ -50,6 +56,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GPG_KEY: ${{ secrets.FLATPAK_GPG_PRIVATE_KEY }}
+          FLATPAK_REDIRECT_URL: ${{ vars.FLATPAK_REDIRECT_URL }}
         run: |
           sudo apt-get update
           sudo apt-get install -y flatpak ostree
@@ -65,7 +72,7 @@ jobs:
             gh release download --repo "$app" --pattern '*_x86_64.flatpak' --dir "$dir"
             flatpak build-import-bundle --gpg-sign="$fpr" _site/packages/flatpak "$dir"/*_x86_64.flatpak
           done
-          flatpak build-update-repo --gpg-sign="$fpr" --title="Terminalis" _site/packages/flatpak
+          flatpak build-update-repo --gpg-sign="$fpr" --title="Terminalis" ${FLATPAK_REDIRECT_URL:+--redirect-url="$FLATPAK_REDIRECT_URL"} _site/packages/flatpak
 
       - name: Build the F-Droid repo from each app's newest release
         env:
