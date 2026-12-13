@@ -30,12 +30,15 @@ concurrency:
 
 env:
   # GitHub repos whose latest release attaches one *_x86_64.flatpak bundle.
-  FLATPAK_APPS: terminalis/envarso terminalis/wenpad terminalis/apix
+  FLATPAK_APPS: ${{ vars.FLATPAK_APPS }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Check that FLATPAK_APPS is set
+        run: test -n "$FLATPAK_APPS" || { echo "::error::The FLATPAK_APPS Actions variable is not set"; exit 1; }
+
       - uses: actions/checkout@v7
 
       - uses: actions/configure-pages@v6
