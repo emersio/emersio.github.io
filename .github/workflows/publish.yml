@@ -1,5 +1,5 @@
-# Publishes terminalis.github.io: the packages page from site/ at the root, and
-# the signed package repositories under terminalis.github.io/packages/. The
+# Publishes emersio.github.io: the packages page from site/ at the root, and
+# the signed package repositories under emersio.github.io/packages/. The
 # Flatpak repository is built into packages/flatpak beside its .flatpakref and
 # .flatpakrepo files, and the F-Droid repository built from fdroid/ is published
 # at packages/fdroid/repo.
@@ -72,7 +72,7 @@ jobs:
             gh release download --repo "$app" --pattern '*_x86_64.flatpak' --dir "$dir"
             flatpak build-import-bundle --gpg-sign="$fpr" _site/packages/flatpak "$dir"/*_x86_64.flatpak
           done
-          flatpak build-update-repo --gpg-sign="$fpr" --title="Terminalis" ${FLATPAK_REDIRECT_URL:+--redirect-url="$FLATPAK_REDIRECT_URL"} _site/packages/flatpak
+          flatpak build-update-repo --gpg-sign="$fpr" --title="Emersio" ${FLATPAK_REDIRECT_URL:+--redirect-url="$FLATPAK_REDIRECT_URL"} _site/packages/flatpak
 
       - name: Build the F-Droid repo from each app's newest release
         env:
