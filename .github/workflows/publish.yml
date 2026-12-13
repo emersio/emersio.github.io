@@ -95,7 +95,7 @@ jobs:
             gh api "repos/$src/tarball/$tag" | tar -xz -C "$work/build/$appid" --strip-components=1 --wildcards '*/fastlane/metadata/android'
           done
           (cd "$work" && pipx run --spec fdroidserver==2.4.5 fdroid update)
-          keytool -exportcert -storetype PKCS12 -keystore "$work/keystore.p12" -storepass:env FDROID_KEYSTORE_PASSWORD -alias terminalis \
+          keytool -exportcert -storetype PKCS12 -keystore "$work/keystore.p12" -storepass:env FDROID_KEYSTORE_PASSWORD -alias emersio \
             | sha256sum | awk '{print "F-Droid repository fingerprint: " toupper($1)}'
           mkdir _site/packages/fdroid
           cp -r "$work/repo" _site/packages/fdroid/
