@@ -1,6 +1,6 @@
 # Emersio packages
 
-Signed package repositories for apps by terminalis, listed at [emersio.github.io](https://emersio.github.io/).
+Package repositories for apps by terminalis, listed at [emersio.github.io](https://emersio.github.io/).
 
 ## Flatpak
 
@@ -10,6 +10,14 @@ flatpak remote-add --user --if-not-exists emersio https://emersio.github.io/pack
 ```
 
 Signing key `0E01 472A 68F3 E4CD 6D4A 88CC F5D5 209C FD7E BAD0`.
+
+## Homebrew
+
+```sh
+brew install --cask emersio/tap/<app>
+```
+
+The casks are in [emersio/homebrew-tap](https://github.com/emersio/homebrew-tap), which each app's release updates.
 
 ## F-Droid
 
@@ -22,7 +30,8 @@ the app's ID.
 
 ## How it works
 
-`.github/workflows/publish.yml` runs after each app's release and on every push to `main`. It rebuilds both
-repositories from each app's latest GitHub Release, signs them, and publishes them under
+`.github/workflows/publish.yml` runs after each app's release and on every push to `main`. It rebuilds the
+Flatpak and F-Droid repositories from each app's latest GitHub Release, signs them, and publishes them under
 `https://emersio.github.io/packages/`, with the page in `site/` at the root. The apps are the repos in
-`FLATPAK_APPS` and the files in `fdroid/metadata/`; adding one adds it to its repository and to the page.
+`FLATPAK_APPS` and the files in `fdroid/metadata/`; adding one adds it to its repository and to the page. The page also
+lists every cask in the Homebrew tap whose version isn't `0.0.0`, the placeholder before an app's first macOS release.

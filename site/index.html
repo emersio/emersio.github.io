@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>emersio packages</title>
-<meta name="description" content="Signed package repositories for apps by terminalis.">
+<meta name="description" content="Package repositories for apps by terminalis.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://emersio.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M5 3l14 13L5 29' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Crect x='23' width='3' height='32' fill='%23fff'/%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
 <main>
   <section class="hero">
     <h1>emersio</h1>
-    <p class="intro">Signed package repositories for apps by terminalis.</p>
+    <p class="intro">Package repositories for apps by terminalis.</p>
   </section>
 
   <section class="legend">
@@ -27,6 +27,15 @@
         <dt>remote</dt><dd><code>flatpak remote-add --user --if-not-exists emersio https://emersio.github.io/packages/flatpak/emersio.flatpakrepo</code><button type="button" hidden data-copy="flatpak remote-add --user --if-not-exists emersio https://emersio.github.io/packages/flatpak/emersio.flatpakrepo">copy</button></dd>
         <dt>key</dt><dd>0E01 472A 68F3 E4CD 6D4A 88CC F5D5 209C FD7E BAD0</dd>
         <dt>apps</dt><dd><ul class="apps"><!-- flatpak apps --></ul></dd>
+      </dl>
+    </article>
+    <article class="row" id="homebrew">
+      <h2>Homebrew</h2>
+      <dl class="ways">
+        <dt>install</dt><dd><code>brew install --cask emersio/tap/&lt;app&gt;</code></dd>
+        <dt>casks</dt><dd><a href="https://github.com/emersio/homebrew-tap">github.com/emersio/homebrew-tap</a></dd>
+        <dt>needs</dt><dd>Apple Silicon and macOS 14 or later. The apps aren't notarized by Apple; the cask clears the flag that would make macOS block them.</dd>
+        <dt>apps</dt><dd><ul class="apps"><!-- homebrew apps --></ul></dd>
       </dl>
     </article>
     <article class="row" id="fdroid">

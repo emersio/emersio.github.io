@@ -7,7 +7,8 @@
 # Both repositories are rebuilt from scratch on every run. The Flatpak repo
 # holds one commit per app: each app's latest *_x86_64.flatpak bundle,
 # imported and signed. The F-Droid repo holds the latest APK of each app with a
-# file in fdroid/metadata/. The page's app list is generated from the same apps.
+# file in fdroid/metadata/. The page's app list is generated from the same apps,
+# and from the casks in emersio/homebrew-tap.
 # Each app's release workflow starts this workflow; every push to main
 # redeploys it too.
 
@@ -106,7 +107,7 @@ jobs:
           FDROID_BUILD: ${{ runner.temp }}/fdroid/build
         run: |
           python3 - <<'EOF'
-          import html, json, os, re, subprocess
+          import base64, html, json, os, re, subprocess
           from pathlib import Path
 
           def gh(path):
@@ -136,9 +137,16 @@ jobs:
               title = Path(os.environ['FDROID_BUILD'], meta.stem, 'fastlane/metadata/android/en-US/title.txt')
               fdroid.append((title.read_text().strip(), repo, meta.stem))
 
+          homebrew = []
+          for entry in gh('repos/emersio/homebrew-tap/contents/Casks'):
+              cask = base64.b64decode(gh(f'repos/emersio/homebrew-tap/contents/{entry["path"]}')['content']).decode()
+              if line(cask, r'^  version "(.+)"$') != '0.0.0':
+                  repo = line(cask, r'^  url "https://github\.com/([^/]+/[^/]+)/')
+                  homebrew.append((line(cask, r'^  name "(.+)"$'), repo, f'emersio/tap/{Path(entry["name"]).stem}'))
+
           page = Path('_site/index.html')
           text = page.read_text()
-          for marker, apps in (('<!-- flatpak apps -->', flatpak), ('<!-- fdroid apps -->', fdroid)):
+          for marker, apps in (('<!-- flatpak apps -->', flatpak), ('<!-- homebrew apps -->', homebrew), ('<!-- fdroid apps -->', fdroid)):
               assert text.count(marker) == 1
               rows = [row(repo, name, app_id) for name, repo, app_id in sorted(apps, key=lambda app: app[0].casefold())]
               text = text.replace(marker, '\n'.join(rows))
